@@ -1,0 +1,25 @@
+@model MovieRental.Models.Review
+
+<h1>Supprimer un avis</h1>
+
+<div class="alert alert-danger">
+    Voulez-vous vraiment supprimer cet avis ?
+</div>
+
+<p><strong>Client :</strong> @Model.CustomerName</p>
+<p><strong>Note :</strong> @Model.Rating / 5</p>
+<p><strong>Commentaire :</strong> @Model.Comment</p>
+
+<form asp-action="Delete" method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <button type="submit" class="btn btn-danger">
+        Confirmer
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Annuler
+    </a>
+
+</form>

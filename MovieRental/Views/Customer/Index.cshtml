@@ -1,0 +1,36 @@
+@model IEnumerable<MovieRental.Models.Customer>
+
+@{
+    ViewData["Title"] = "Customers";
+}
+
+<h1>Customers</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">
+        Add Customer
+    </a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Membership</th>
+        <th>Discount</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    @foreach (var customer in Model)
+    {
+        <tr>
+            <td>@customer.Name</td>
+            <td>@customer.Email</td>
+            <td>@customer.MembershipType?.Name</td>
+            <td>@customer.MembershipType?.DiscountPercent %</td>
+        </tr>
+    }
+    </tbody>
+</table>

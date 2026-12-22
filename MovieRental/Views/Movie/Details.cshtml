@@ -1,0 +1,215 @@
+@model MovieRental.Models.MovieDetailsViewModel
+
+@{
+    ViewData["Title"] = "Movie Details";
+}
+
+<h1>Movie Details</h1>
+
+<div>
+    <h3>@Model.Movie.Name</h3>
+
+    <p>
+        <strong>Genre:</strong>
+        @Model.Movie.Genre?.Name
+    </p>
+
+    <p>
+        <strong>Availability:</strong>
+        @(Model.Movie.IsAvailable ? "Available" : "Not available")
+    </p>
+</div>
+
+<hr />
+
+<h3>Rental</h3>
+
+@if (Model.Movie.IsAvailable)
+{
+    <form asp-action="Rent" method="post">
+        @Html.AntiForgeryToken()
+
+        <input type="hidden"
+               name="id"
+               value="@Model.Movie.Id" />
+
+        <div class="mb-3">
+            <label for="customerId">Customer</label>
+
+            <select name="customerId"
+                    id="customerId"
+                    class="form-control"
+                    required>
+                <option value="">-- Select customer --</option>
+
+                @foreach (var customer in Model.Customers)
+                {
+                    <option value="@customer.Id">
+                        @customer.Name
+                    </option>
+                }
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Rent
+        </button>
+    </form>
+}
+else
+{
+    <p class="text-danger">This movie is not available.</p>
+}
+
+@if (TempData["RentalError"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["RentalError"]
+    </div>
+}
+
+@if (TempData["RentalSuccess"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["RentalSuccess"]
+    </div>
+}
+
+<hr />
+
+<h3>Customer Reviews</h3>
+
+<p>
+    <strong>Average rating:</strong>
+    @Model.AverageRating.ToString("0.0") / 5
+</p>
+
+@if (Model.Reviews.Any())
+{
+    @foreach (var review in Model.Reviews)
+    {
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5>@review.CustomerName</h5>
+
+                <p>
+                    <strong>Rating:</strong>
+                    @review.Rating / 5
+                </p>
+
+                <p>@review.Comment</p>
+
+                @if (review.Tags.Any())
+                {
+                    <p>
+                        <strong>Tags:</strong>
+                        @string.Join(", ", review.Tags)
+                    </p>
+                }
+
+                @if (review.IsSpoiler == true)
+                {
+                    <span class="badge bg-warning">
+                        Spoiler
+                    </span>
+                }
+
+                @if (!string.IsNullOrEmpty(review.Language))
+                {
+                    <p>Language: @review.Language</p>
+                }
+            </div>
+        </div>
+    }
+}
+else
+{
+    <p>No reviews yet.</p>
+}
+
+<hr />
+
+<h3>Give a Review</h3>
+
+<form asp-action="AddReview"
+      asp-route-movieId="@Model.Movie.Id"
+      method="post">
+
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label asp-for="NewReview.CustomerName">
+            Your name
+        </label>
+
+        <input asp-for="NewReview.CustomerName"
+               name="CustomerName"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="NewReview.Rating">
+            Rating (1-5)
+        </label>
+
+        <input asp-for="NewReview.Rating"
+               name="Rating"
+               type="number"
+               min="1"
+               max="5"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="NewReview.Comment">
+            Comment
+        </label>
+
+        <textarea asp-for="NewReview.Comment"
+                  name="Comment"
+                  class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label for="TagsInput">Tags (separated by commas)</label>
+
+        <input name="TagsInput"
+               id="TagsInput"
+               class="form-control"
+               placeholder="Funny, Amazing, Action" />
+    </div>
+
+    <div class="mb-3">
+        <label for="IsSpoiler">Contains spoiler?</label>
+
+        <select name="IsSpoiler" id="IsSpoiler" class="form-control">
+            <option value="">No information</option>
+            <option value="true">Yes</option>
+            <option value="false">No</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="Language">Language</label>
+
+        <input name="Language"
+               id="Language"
+               class="form-control"
+               placeholder="English, French..." />
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Submit Review
+    </button>
+</form>
+
+@if (TempData["ReviewError"] != null)
+{
+    <div class="alert alert-danger mt-3">
+        @TempData["ReviewError"]
+    </div>
+}
+
+<a asp-action="Index" class="btn btn-secondary mt-3">
+    Back to Movies
+</a>

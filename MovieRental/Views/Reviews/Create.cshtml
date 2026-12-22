@@ -1,0 +1,56 @@
+@model MovieRental.Models.Review
+
+<h1>Ajouter un avis</h1>
+
+<form asp-action="Create" method="post">
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="MovieId">Film</label>
+
+        <select asp-for="MovieId" class="form-select">
+            <option value="">Choisir un film</option>
+
+            @foreach (var movie in ViewBag.Movies)
+            {
+                <option value="@movie.Id">
+                    @movie.Name
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CustomerName">Client</label>
+        <input asp-for="CustomerName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Rating">Note (1 à 5)</label>
+        <input asp-for="Rating" type="number"
+               min="1" max="5" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Comment">Commentaire</label>
+        <textarea asp-for="Comment"
+                  class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label>Tags (séparés par des virgules)</label>
+        <input name="TagsInput" class="form-control"
+               placeholder="Action, Excellent, Recommended" />
+    </div>
+
+    <button class="btn btn-primary" type="submit">
+        Enregistrer
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Retour
+    </a>
+
+</form>

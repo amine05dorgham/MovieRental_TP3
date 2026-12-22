@@ -1,0 +1,45 @@
+@model IEnumerable<MovieRental.Models.Review>
+
+<h1>Avis clients</h1>
+
+@if (ViewBag.MovieName != null)
+{
+    <h3>Film : @ViewBag.MovieName</h3>
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">
+        Ajouter un avis
+    </a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+    <tr>
+        <th>Client</th>
+        <th>Note</th>
+        <th>Commentaire</th>
+        <th>Tags</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    @foreach (var review in Model)
+    {
+        <tr>
+            <td>@review.CustomerName</td>
+            <td>@review.Rating / 5</td>
+            <td>@review.Comment</td>
+            <td>@string.Join(", ", review.Tags)</td>
+            <td>
+                <a asp-action="Edit"
+                   asp-route-id="@review.Id">Modifier</a> |
+
+                <a asp-action="Delete"
+                   asp-route-id="@review.Id">Supprimer</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
